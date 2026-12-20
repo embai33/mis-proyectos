@@ -1,0 +1,32 @@
+name: Mantener Supabase activo
+
+# El plan gratuito de Supabase pausa el proyecto tras 1 semana sin actividad.
+# Esta tarea hace una consulta mínima (rpc ping) dos veces por semana.
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'   # lunes y jueves, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consulta mínima a Supabase
+        run: |
+          URL=$(grep -oP "supabaseUrl:\s*'\K[^']+" config.js)
+          KEY=$(grep -oP "supabaseKey:\s*'\K[^']+" config.js)
+          for i in 1 2 3; do
+            if curl -fsS -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'; then echo; exit 0; fi
+            sleep 30
+          done
+          exit 1
+      - name: Evitar que GitHub desactive esta tarea por inactividad del repositorio
+        # GitHub desactiva las tareas programadas de repos públicos tras 60 días sin actividad.
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

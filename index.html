@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Mis proyectos</title>
+<meta name="description" content="Seguimiento personal de proyectos">
+<meta name="theme-color" content="#1a5276">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Proyectos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Mis proyectos</h1>
+    <span class="subtitle">Seguimiento personal</span>
+  </div>
+  <span id="sync" class="sync" title="Estado de sincronización"></span>
+  <button id="btn-info" class="icon-btn" aria-label="Información y ajustes">ℹ</button>
+</header>
+
+<nav id="tabs" class="tabs hidden">
+  <button data-view="hoy" class="active"><span class="ti">☀️</span><span>Hoy</span></button>
+  <button data-view="proyectos"><span class="ti">📁</span><span>Proyectos</span></button>
+  <button data-view="bandeja"><span class="ti">📥</span><span>Bandeja <b id="inbox-count" class="count hidden"></b></span></button>
+  <button data-view="revision"><span class="ti">🔁</span><span>Revisión</span></button>
+</nav>
+
+<main class="container" id="main">
+  <div class="loading"><div class="spinner"></div>Cargando…</div>
+</main>
+
+<button id="fab" class="fab hidden" aria-label="Captura rápida" title="Captura rápida (tecla C)">＋</button>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
