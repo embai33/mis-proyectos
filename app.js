@@ -686,15 +686,15 @@ function viewLogin(msg = '', isError = false) {
     <form id="lgform">
       <div class="field"><label for="lg-email">Correo</label><input id="lg-email" type="email" autocomplete="username" required></div>
       <div class="field"><label for="lg-pass">Contraseña</label><input id="lg-pass" type="password" autocomplete="current-password" minlength="8" required></div>
-      <div class="row"><button class="btn btn-primary" type="submit">Entrar</button><span class="spacer"></span><button class="btn btn-clear btn-sm" type="button" id="lg-signup">Crear cuenta (solo la primera vez)</button></div>
+      <div class="row"><button class="btn btn-primary" type="submit">Entrar</button><span class="spacer"></span><button class="btn btn-secondary" type="button" id="lg-signup">Crear cuenta</button></div>
     </form>
-    <p class="meta" style="margin-top:1rem">Aplicación de uso personal: solo el propietario puede registrarse.</p>
+    <p class="meta" style="margin-top:1rem"><b>Primera vez:</b> escribe tu correo y una contraseña nueva (mínimo 8 caracteres) y pulsa «Crear cuenta». Después confirma el correo que te llegará.<br>Aplicación de uso personal: solo el propietario puede registrarse.</p>
   </div>`;
   const creds = () => ({ email: $('#lg-email').value.trim(), password: $('#lg-pass').value });
   $('#lgform').onsubmit = async e => {
     e.preventDefault();
     const { error } = await sb.auth.signInWithPassword(creds());
-    if (error) viewLogin(error.message === 'Email not confirmed' ? 'Confirma tu correo con el enlace que te enviamos y vuelve a entrar.' : 'Correo o contraseña incorrectos.', true);
+    if (error) viewLogin(error.message === 'Email not confirmed' ? 'Confirma tu correo con el enlace que te enviamos y vuelve a entrar.' : 'Correo o contraseña incorrectos. Si es la primera vez, aún no tienes cuenta: escribe correo y contraseña y pulsa «Crear cuenta».', true);
   };
   $('#lg-signup').onclick = async () => {
     const c = creds();

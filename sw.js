@@ -1,5 +1,5 @@
 // Service worker: guarda la app para abrirla sin conexión. Los datos van por la caché local de la app.
-const CACHE = 'mis-proyectos-v1';
+const CACHE = 'mis-proyectos-v2';
 const ASSETS = ['./', 'index.html', 'app.css', 'app.js', 'config.js', 'vendor/supabase.js', 'vendor/xlsx.mini.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
